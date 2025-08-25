@@ -1,12 +1,16 @@
-import css from './ContactList.module.css'
 import Contact from '../Contact/Contact'
+import { useSelector } from 'react-redux'
+import { selectFilteredContacts } from '../../redux/contactsSlice'
 
-export default function ContactList({contacts, handleDelete}) {
+
+export default function ContactList() {
+    const contacts = useSelector(selectFilteredContacts)
+
     return (
         <ul>
             {contacts.map(contact => {
                 return (
-                    <Contact key={contact.id} data={ contact } handleDelete={handleDelete}  />
+                    <Contact key={contact.id} data={ contact }/>
                 )
             })}
         </ul>
