@@ -15,9 +15,15 @@ const validation = Yup.object().shape({
     number: Yup.string().min(3, 'Number is too Short!').max(50, 'Number is too long!').required('This field cannot be empty!')
 })
 
-export default function ContactForm({ handleSubmit }) {
+export default function ContactForm() {
     const nameID = useId()
     const telID = useId()
+    const dispatch = useDispatch()
+
+    const handleSubmit = (values, actions) => {
+        dispatch(addContact(values.name, values.number))
+        actions.resetForm()
+    }
 
     return (
         <Formik

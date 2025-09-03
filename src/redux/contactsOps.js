@@ -1,25 +1,25 @@
-import axios from 'axios';
-import { createAsyncThunk } from '@reduxjs/toolkit';
+import axios from "axios";
+import { createAsyncThunk } from "@reduxjs/toolkit";
 
-axios.defaults.baseURL = 'https://6881533266a7eb81224aa967.mockapi.io';
+axios.defaults.baseURL = "https://6881533266a7eb81224aa967.mockapi.io";
 
 export const fetchContacts = createAsyncThunk(
-  'contacts/fetchAll',
+  "contacts/fetchAll",
   async (_, thunkAPI) => {
     try {
-      const resp = await axios.get('/contacts');
+      const resp = await axios.get("/contacts");
       return resp.data;
     } catch (e) {
       return thunkAPI.rejectWithValue(e.message);
     }
-  }
+}
 );
 
 export const addContact = createAsyncThunk(
-  'contacts/addContact',
+  "contacts/addContact",
   async (contact, thunkAPI) => {
     try {
-      const resp = await axios.post('/contacts', contact);
+      const resp = await axios.post("/contacts", contact);
       return resp.data;
     } catch (e) {
       return thunkAPI.rejectWithValue(e.message);
@@ -28,7 +28,7 @@ export const addContact = createAsyncThunk(
 );
 
 export const deleteContact = createAsyncThunk(
-  'contacts/deleteContact',
+  "contacts/deleteContact",
   async (id, thunkAPI) => {
     try {
       const resp = await axios.delete(`/contacts/${id}`);

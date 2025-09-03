@@ -11,13 +11,15 @@ const validation = Yup.object().shape({
 })
 
 export default function ContactForm() {
-    const dispatch = useDispatch()
     const nameID = useId()
     const telID = useId()
+    const dispatch = useDispatch()
+
     const handleSubmit = (values, actions) => {
         dispatch(addContact(values))
         actions.resetForm()
     }
+
     return (
         <Formik
             initialValues={{ name: '', number: '' }}
